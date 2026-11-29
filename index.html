@@ -817,6 +817,18 @@ footer{border-top:1px solid #333}
 .popup-today{order:3;flex:1 1 0}
 #popup-close-btn{order:4;flex:1 1 0}
 .popup-prev-btn + .popup-next-btn{border-left:0}
+/* 팝업: 닫기 버튼이 항상 화면 안에 보이도록 */
+.popup-box{max-height:88vh;max-height:88dvh}
+.popup-footer{position:sticky;bottom:0;z-index:2;background:#fff}
+.popup-img{max-height:56vh;max-height:56dvh;background:#f4f4f4}
+@media(max-width:640px){
+  .popup-box{width:92%;max-height:86vh;max-height:86dvh}
+  .popup-img{max-height:44vh;max-height:44dvh}
+  .popup-body{padding:16px 18px 16px!important}
+  .popup-title{font-size:20px!important;margin-bottom:6px}
+  .popup-desc{font-size:15px!important;margin-bottom:12px}
+  .popup-today,.popup-close-btn{padding:16px 0;font-size:16px}
+}
 
 </style>
 <!-- Meta Pixel Code -->
