@@ -817,6 +817,8 @@ footer{border-top:1px solid #333}
 .popup-today{order:3;flex:1 1 0}
 #popup-close-btn{order:4;flex:1 1 0}
 .popup-prev-btn + .popup-next-btn{border-left:0}
+.n-mbr{display:none}
+@media(max-width:768px){.n-mbr{display:inline}}
 /* 첫 화면 받침 문장 크게 (캠페인 랜딩 제외) */
 html:not(.is-campaign) .n-desc{font-size:clamp(21px,2.15vw,32px);font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-.02em;margin-top:6px;text-wrap:balance;word-break:keep-all}
 /* 팝업: 닫기 버튼이 항상 화면 안에 보이도록 */
@@ -917,7 +919,7 @@ function gtag_report_conversion(url) {
   <div class="n-head">
     <div class="n-badge" id="hero-badge">SINCE 1994 · 제주 LG전자 베스트샵 일도점</div>
     <h1 class="n-title" id="hero-title">가전은 취향대로,<br>혜택은 <span class="acc">빠짐없이.</span></h1>
-    <p class="n-desc" id="hero-desc">좋은 가전만 고르세요, 좋은 조건은 저희가 맞춥니다</p>
+    <p class="n-desc" id="hero-desc">좋은 가전만 고르세요,<br class="n-mbr"> 좋은 조건은 저희가 맞춥니다</p>
     <a href="#events" class="n-link" id="hero-cta-secondary">이달의 이벤트 보기</a>
   </div>
   <div id="n-evwrap" style="display:none">
