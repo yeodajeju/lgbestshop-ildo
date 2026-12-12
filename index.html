@@ -850,6 +850,8 @@ footer{border-top:1px solid #333}
 .popup-prev-btn + .popup-next-btn{border-left:0}
 .n-mbr{display:none}
 @media(max-width:768px){.n-mbr{display:inline}}
+.lb-video-wrap{display:flex;justify-content:center}
+.lb-video-wrap video{max-width:100%;max-height:80vh;display:block;background:#000}
 /* 첫 화면 받침 문장 크게 (캠페인 랜딩 제외) */
 html:not(.is-campaign) .n-desc{font-size:clamp(21px,2.15vw,32px);font-weight:700;color:var(--ink);line-height:1.4;letter-spacing:-.02em;margin-top:6px;text-wrap:balance;word-break:keep-all}
 /* 팝업: 닫기 버튼이 항상 화면 안에 보이도록 */
@@ -2567,6 +2569,11 @@ function renderMedia(){
     const safeTitle = (m.title||'').replace(/'/g,"\\'");
     const safeUrl = (m.url||'').replace(/'/g,"\\'");
     const delBtn = '<button onclick="event.stopPropagation();deleteMedia('+i+')" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border:none;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:12px;z-index:10;display:flex;align-items:center;justify-content:center">✕</button>';
+    const isVid = m.type==='video' || /\.(mp4|webm)(\?|$)/i.test(m.url||'');
+    if(isVid){
+      const poster = (m.url||'').replace(/\.(mp4|webm)(\?.*)?$/i,'.jpg');
+      return '<div class="media-item" style="position:relative" onclick="openLb(\'video\',\''+safeUrl+'\',\''+safeTitle+'\')">'+delBtn+'<div class="media-thumb-wrap"><img src="'+poster+'" alt="'+m.title+'" style="width:100%;height:100%;object-fit:cover;display:block;background:#000"><div class="media-play"><div class="media-play-btn">▶</div></div></div><div class="media-info"><div class="media-title">'+m.title+'</div></div></div>';
+    }
     if(ytId){
       const thumb = getYtThumb(ytId);
       return '<div class="media-item" style="position:relative" onclick="openLb(\'yt\',\''+ytId+'\',\''+safeTitle+'\')">'+delBtn+'<div class="media-thumb-wrap"><img src="'+thumb+'" alt="'+m.title+'" style="width:100%;height:100%;object-fit:cover;display:block;background:#000"><div class="media-play"><div class="media-play-btn">▶</div></div></div><div class="media-info"><div class="media-title">'+m.title+'</div></div></div>';
@@ -2588,6 +2595,8 @@ function openLb(type, src, title){
   document.getElementById('lb-caption').textContent = title;
   if(type==='yt'){
     content.innerHTML = `<div class="lb-iframe-wrap"><iframe src="https://www.youtube.com/embed/${src}?autoplay=1" allow="autoplay;encrypted-media" allowfullscreen></iframe></div>`;
+  } else if(type==='video'){
+    content.innerHTML = `<div class="lb-video-wrap"><video src="${src}" controls autoplay playsinline></video></div>`;
   } else {
     content.innerHTML = `<div class="lb-img-wrap"><img src="${src}" alt="${title}"></div>`;
   }
