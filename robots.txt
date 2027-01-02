@@ -20,4 +20,20 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+# AI 답변용 봇 (허용)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 Sitemap: https://lgbestshop-ildo.kr/sitemap.xml

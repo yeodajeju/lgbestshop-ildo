@@ -1,0 +1,33 @@
+name: 소식·행사 AI 읽기용 페이지 갱신
+
+on:
+  schedule:
+    - cron: "20 21 * * *"   # 한국시간 06:20
+    - cron: "20 4 * * *"    # 한국시간 13:20
+    - cron: "20 9 * * *"    # 한국시간 18:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data-push
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: 구글 시트 행사·소식 읽기
+        run: python tools/news_sync.py
+      - name: 변경이 있으면 저장
+        run: |
+          git config user.name "news-sync-bot"
+          git config user.email "news-sync-bot@users.noreply.github.com"
+          git add index.html news.html sitemap.xml
+          git diff --cached --quiet || { git commit -m "소식·행사 페이지 갱신 $(date -u +%F)"; git pull --rebase origin main; git push; }
