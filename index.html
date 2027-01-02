@@ -959,6 +959,16 @@ html:not(.is-campaign) .n-desc{font-size:clamp(21px,2.15vw,32px);font-weight:700
 .rf-more-t{font-size:15px;font-weight:700;margin:16px 0 10px}
 .rf-more .sf-chip{font-size:15px;padding:11px 16px}
 .rf-more .sf-cats{margin-bottom:8px}
+.resv-sec{scroll-margin-top:60px}
+.resv-quick .sf-step-q{display:none}
+.resv-quick .sf-step-sub{margin-top:0}
+@media(max-width:640px){
+  .resv-sec{padding-top:26px!important}
+  .resv-sec .slabel{display:none}
+  .resv-sec .stitle{font-size:30px;margin-bottom:2px!important}
+  .resv-form.resv-quick{padding-top:22px;padding-bottom:26px}
+  .resv-quick .sf-step-sub{font-size:15px;margin-bottom:14px}
+}
 .rf-q{font-size:16px;font-weight:700;margin:6px 0 10px;color:var(--ink)}
 .rf-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .rf-opt{min-height:48px;padding:12px 16px;font-size:16px;font-weight:600;font-family:var(--sans);background:#fff;color:var(--ink);border:1px solid #8a8a8a;cursor:pointer}
@@ -3371,6 +3381,28 @@ requestAnimationFrame(tick);})();
       if(started) return; started=true;
       if(typeof gtag==='function') gtag('event','form_start',{event_category:'conversion',event_label:window.__resvSource||'일반'});
     });});
+  }catch(e){}
+
+  // 예약 버튼을 누르면 예약 제목과 이름 칸이 화면 맨 위에 딱 오도록 이동 (위쪽 사진이 늦게 떠서 밀리는 것도 다시 맞춤)
+  try{
+    var goResv=function(smooth){
+      var sec=document.getElementById('reservation'); if(!sec) return 0;
+      var t=sec.querySelector('.stitle')||sec, nav=document.querySelector('nav');
+      var y=Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - ((nav?nav.offsetHeight:60)+14));
+      var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top:y, behavior:(smooth&&!calm)?'smooth':'auto'}); return y;
+    };
+    var fix=function(){ var sec=document.getElementById('reservation'); if(!sec) return;
+      var t=sec.querySelector('.stitle')||sec, nav=document.querySelector('nav');
+      var off=t.getBoundingClientRect().top-((nav?nav.offsetHeight:60)+14);
+      if(Math.abs(off)>6) goResv(false); };
+    document.addEventListener('click',function(e){
+      var a=e.target.closest && e.target.closest('a[href="#reservation"]'); if(!a) return;
+      e.preventDefault(); goResv(true);
+      [600,1100,1800].forEach(function(ms){ setTimeout(fix,ms); });
+      try{ history.replaceState(null,'','#reservation'); }catch(_){}
+    });
+    if(location.hash==='#reservation'){ window.addEventListener('load',function(){ goResv(false); setTimeout(fix,800); }); }
   }catch(e){}
 
   // 2) 광고를 보고 온 방문: 첫 화면 바로 아래에 후기 → 예약 폼 순서로 올린다
