@@ -967,6 +967,13 @@ html:not(.is-campaign) .n-desc{font-size:clamp(21px,2.15vw,32px);font-weight:700
 .rf-more-t{font-size:15px;font-weight:700;margin:16px 0 10px}
 .rf-more .sf-chip{font-size:15px;padding:11px 16px}
 .rf-more .sf-cats{margin-bottom:8px}
+.rf-q{font-size:16px;font-weight:700;margin:6px 0 10px;color:var(--ink)}
+.rf-opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.rf-opt{min-height:48px;padding:12px 16px;font-size:16px;font-weight:600;font-family:var(--sans);background:#fff;color:var(--ink);border:1px solid #8a8a8a;cursor:pointer}
+.rf-opt.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rf-opt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.resv-quick .sf-picks{grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.resv-quick .sf-pick{padding:12px 4px;font-size:15px;border-radius:0;border:1px solid #8a8a8a;gap:4px}
 .rf-trust{font-size:15px;color:#444;text-align:center;margin-top:12px;line-height:1.6}
 @media(max-width:640px){
   .n-facts dl>div{grid-template-columns:1fr;gap:2px;padding:12px 0}
@@ -1533,8 +1540,8 @@ function gtag_report_conversion(url) {
 <section class="resv-sec" id="reservation">
   <div class="resv-inner">
     <div class="slabel" style="text-align:center">Reservation</div>
-    <h2 class="stitle" style="text-align:center;margin-bottom:4px">매니저 <span>상담 신청</span></h2>
-    <p style="text-align:center;font-size:16px;color:#444;margin-bottom:10px">이름·연락처만 남기면 끝. 1분이면 됩니다</p>
+    <h2 class="stitle" style="text-align:center;margin-bottom:4px">방문 <span>상담 예약</span></h2>
+    <p style="text-align:center;font-size:16px;color:#444;margin-bottom:10px">이름·연락처와 오실 날만 고르면 끝. 1분이면 됩니다</p>
     <p style="text-align:center;font-size:15px;font-weight:700;color:var(--red);margin-bottom:28px">☕ 방문 상담 예약 고객 방문 시 커피쿠폰 증정</p>
     <div class="resv-form resv-quick">
       <div id="resv-form-body">
@@ -1627,8 +1634,8 @@ function gtag_report_conversion(url) {
         </div>
 
         <div class="sf-step active" id="step-3">
-          <div class="sf-step-q">이름과 연락처만 남겨 주세요</div>
-          <div class="sf-step-sub">담당 매니저가 직접 전화드립니다. 예약 없이 오셔도 상담받으실 수 있어요.</div>
+          <div class="sf-step-q">방문 상담 예약</div>
+          <div class="sf-step-sub">견적은 매장에서 집 구조와 예산을 보고 맞춰 드려요. 예약하시면 전담 매니저가 기다림 없이 상담합니다.</div>
           <div class="resv-row">
             <div class="rf">
               <label>이름<span class="rf-req">*</span></label>
@@ -1668,8 +1675,8 @@ function gtag_report_conversion(url) {
       </div>
       <div class="resv-success" id="resv-success">
         <div class="rs-icon">✅</div>
-        <h3>신청이 완료됐습니다!</h3>
-        <p>담당 매니저가 빠른 시간 내 연락드리겠습니다.<br>방문 시 커피 쿠폰 꼭 챙겨가세요 ☕<br>문의: <a href="tel:0647587722" style="color:var(--red);font-weight:700">064-758-7722</a></p>
+        <h3>방문 상담 예약이 접수됐습니다</h3>
+        <p>담당 매니저가 예약 확인 연락을 드립니다.<br>견적은 매장에서 집 구조와 예산을 보고 정확히 맞춰 드려요. 도면이나 놓을 자리 사진이 있으면 가져와 주세요.<br>제주시 동광로 157 · 매장 서쪽 무료 주차장<br>방문 시 커피 쿠폰 꼭 챙겨가세요 ☕<br>문의: <a href="tel:0647587722" style="color:var(--red);font-weight:700">064-758-7722</a></p>
       </div>
     </div>
   </div>
@@ -3347,21 +3354,32 @@ requestAnimationFrame(tick);})();
     var visit=document.getElementById('rf-visit'), call=document.getElementById('rf-calltime');
     var agree=document.getElementById('rf-agree').parentNode;
     var more=document.createElement('details'); more.className='rf-more';
-    more.innerHTML='<summary>관심 제품·방문 예정일도 남기기 (선택)</summary><div class="rf-more-in"></div>';
+    more.innerHTML='<summary>관심 제품·원하는 매니저도 남기기 (선택)</summary><div class="rf-more-in"></div>';
     var box=more.firstChild.nextSibling;
     function t(txt){var d=document.createElement('div');d.className='rf-more-t';d.textContent=txt;box.appendChild(d);}
     var chips=document.querySelector('#step-0 .sf-chips'), picks=document.querySelector('#step-1 .sf-picks'),
         subs=document.querySelector('#step-1 .sf-subs'), cats=document.querySelector('#step-2 .sf-cats');
     if(chips){t('관심 제품');box.appendChild(chips);}
-    if(picks){t('상담 목적');box.appendChild(picks);}
-    if(subs){box.appendChild(subs);}
+    if(subs){t('구독 상담');box.appendChild(subs);}
     if(cats){t('원하는 매니저');box.appendChild(cats);}
     if(visit){box.appendChild(visit.parentNode);}
     if(call){box.appendChild(call.parentNode);}
     step3.insertBefore(more, agree);
+    // 방문 시점·준비 상황은 한 번 누르면 되는 버튼으로 바로 보이게 (전화 견적 문의가 아니라 방문 예약이 되도록)
+    var when=document.createElement('div'); when.className='rf-when';
+    when.innerHTML='<div class="rf-q">언제 오실 수 있나요?</div><div class="rf-opts" role="group" aria-label="방문 예정">'
+      +['오늘','내일','이번 주말','다음 주','아직 미정'].map(function(x){return '<button type="button" class="rf-opt" aria-pressed="false">'+x+'</button>';}).join('')+'</div>';
+    step3.insertBefore(when, more);
+    when.addEventListener('click',function(e){
+      var b=e.target.closest('.rf-opt'); if(!b) return;
+      when.querySelectorAll('.rf-opt').forEach(function(o){o.classList.remove('sel');o.setAttribute('aria-pressed','false');});
+      b.classList.add('sel'); b.setAttribute('aria-pressed','true');
+      if(visit) visit.value=b.textContent;
+    });
+    if(picks){ var pq=document.createElement('div'); pq.className='rf-q'; pq.textContent='어떤 준비 중이세요? (선택)'; step3.insertBefore(pq, more); step3.insertBefore(picks, more); }
     var back=step3.querySelector('.sf-back'); if(back) back.style.display='none';
     var trust=document.createElement('p'); trust.className='rf-trust';
-    trust.textContent='남겨 주신 연락처는 상담 연락에만 사용합니다 · 방문하시면 커피 쿠폰을 드려요';
+    trust.textContent='남겨 주신 연락처는 예약 확인 연락에만 사용합니다 · 방문하시면 커피 쿠폰을 드려요';
     step3.appendChild(trust);
     more.addEventListener('toggle',function(){ if(more.open && typeof gtag==='function') gtag('event','form_more_open',{event_category:'engagement'}); });
     var started=false;
