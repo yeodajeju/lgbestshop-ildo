@@ -3323,7 +3323,14 @@ requestAnimationFrame(tick);})();
   var html=document.documentElement, q;
   try{q=new URLSearchParams(location.search);}catch(e){q={get:function(){return null;}};}
   var camp=q.get('campaign')||'', isAd=html.classList.contains('is-ad');
-  window.__resvSource = camp ? ('광고:'+camp) : (isAd ? '광고' : '');
+  var us=(q.get('utm_source')||'').toLowerCase(), ua=navigator.userAgent||'', rf=document.referrer||'';
+  var kakao = /kakao/.test(us) || /KAKAOTALK/i.test(ua) || /kakao\.com/i.test(rf);
+  var src = camp ? ('광고:'+camp) : (isAd ? '광고' : '');
+  if(!src && kakao) src = (q.get('open')==='news' || /kakao/.test(us)) ? '카카오채널 메시지' : '카카오톡';
+  if(!src && /naver/.test(us+rf)) src = '네이버';
+  if(!src && /instagram/i.test(us+rf+ua)) src = '인스타그램';
+  window.__resvSource = src;
+  if(src && typeof gtag==='function') gtag('event','visit_source',{event_category:'engagement',event_label:src});
 
   // 1) 제품·목적·매니저·방문일은 선택 항목으로 접어 둔다 (이름·연락처만으로 신청 가능)
   try{
